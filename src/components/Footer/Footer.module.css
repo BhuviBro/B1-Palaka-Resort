@@ -1,0 +1,337 @@
+/* Footer.module.css */
+
+.footer {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-primary-dark);
+  border-top: 1px solid var(--color-border-gold);
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+@media (min-width: 680px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footerGrid {
+    grid-template-columns: 1.4fr 0.9fr 1.1fr 1.2fr;
+    gap: 40px;
+  }
+}
+
+/* Column 1: Brand */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-light);
+  line-height: 1;
+}
+
+.brandTagline {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: 4px;
+}
+
+.brandDesc {
+  font-size: 0.92rem;
+  color: var(--color-text-dim);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  max-width: 380px;
+}
+
+.socialRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socialLink {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+/* Common Col Titles */
+.colTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.colTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-accent);
+}
+
+/* Column 2: Links */
+.linksCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerLink {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+/* Column 3: Contact */
+.contactCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.addressText {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.phoneBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.phoneLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.phoneLink {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.phoneLink:hover {
+  color: #dfceaa;
+}
+
+.whatsappPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 169, 106, 0.12);
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-accent);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  width: fit-content;
+}
+
+.whatsappPill:hover {
+  background: var(--color-accent);
+  color: #070e22;
+}
+
+.contactBtnsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mapsPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-light);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  width: fit-content;
+}
+
+.mapsPill:hover {
+  background: rgba(201, 169, 106, 0.2);
+  border-color: var(--color-accent);
+  color: #dfceaa;
+}
+
+.teamMotto {
+  font-size: 0.85rem;
+  color: #dfceaa;
+  letter-spacing: 0.05em;
+  margin-top: -6px;
+}
+
+/* Column 4: Map */
+.mapCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.mapWrapper {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 106, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.mapFrame {
+  display: block;
+}
+
+.mapNote {
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+  margin-top: 10px;
+}
+
+/* Sub-footer Bar */
+.subFooter {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 0;
+  background-color: #050a18;
+}
+
+.subFooterContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .subFooterContainer {
+    flex-direction: row;
+  }
+}
+
+.legalInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--color-text-dim);
+  flex-wrap: wrap;
+}
+
+.demoByline {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.replayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 169, 106, 0.25);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.replayBtn:hover {
+  background: rgba(201, 169, 106, 0.15);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.replayBtn svg {
+  transition: transform 0.4s ease;
+}
+
+.replayBtn:hover svg {
+  transform: rotate(-180deg);
+}
+

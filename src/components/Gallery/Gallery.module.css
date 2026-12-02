@@ -1,0 +1,788 @@
+/* Gallery.module.css */
+
+.gallerySection {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 60% 40%, #0d1b3e 0%, #070e22 100%);
+  background-color: var(--color-primary-dark);
+}
+
+@media (min-width: 768px) {
+  .gallerySection {
+    height: 100vh;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: clamp(84px, 11vh, 104px);
+    padding-bottom: clamp(16px, 2.5vh, 28px);
+  }
+}
+
+/* ========================================================
+   DESKTOP PINNED EXPERIENCE (MATCHING HIGHLIGHTS EXACTLY)
+   ======================================================== */
+.desktopPinContainer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktopPinContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Centered Desktop Section Header - EXACT MATCH TO HIGHLIGHTS */
+.desktopHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 16px;
+  max-width: 800px;
+  flex-shrink: 0;
+}
+
+.eyebrowWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.goldLine {
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.desktopHeading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  color: var(--color-light);
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+/* Header Meta Row */
+.headerMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.scrollGuidePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(201, 169, 106, 0.1);
+  border: 1px solid rgba(201, 169, 106, 0.35);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dfceaa;
+}
+
+.scrollPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 6px var(--color-accent);
+  animation: scrollDotPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes scrollDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.scrollGuideIcon {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  animation: bounceDown 1.5s infinite ease-in-out;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.counterText {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--color-light);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.counterCurrent {
+  color: #ffa500;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.counterSlash {
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+}
+
+.browseAllBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-text-muted);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.browseAllBtn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-light);
+  background: rgba(201, 169, 106, 0.15);
+}
+
+/* ========================================================
+   DESKTOP GRID (MATCHING HIGHLIGHTS .desktopGrid)
+   ======================================================== */
+.desktopGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 50px;
+  align-items: center;
+  width: min(92%, var(--container-max-w));
+  margin: auto auto;
+  flex: 1;
+  min-height: 0;
+  max-height: clamp(340px, 52vh, 480px);
+  box-sizing: border-box;
+}
+
+/* ========================================================
+   LEFT: MAIN "IMAGE IN DISPLAY"
+   ======================================================== */
+.displayCol {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.displayCard {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  height: 100%;
+  max-height: 440px;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.85), 
+    0 0 30px rgba(201, 169, 106, 0.15);
+  border: 1.5px solid rgba(201, 169, 106, 0.35);
+  background-color: #070e22;
+  margin: 0 auto;
+}
+
+.imageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mainDisplayImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: displayReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes displayReveal {
+  0% {
+    opacity: 0.35;
+    transform: scale(1.03);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.displayGradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(3, 8, 20, 0.95) 0%,
+    rgba(3, 8, 20, 0.28) 46%,
+    rgba(3, 8, 20, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+/* Category Badge */
+.categoryBadge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(7, 14, 34, 0.88);
+  border: 1px solid var(--color-border-gold);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #dfceaa;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.goldDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 5px var(--color-accent);
+}
+
+/* Caption Container */
+.captionContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: clamp(14px, 2vh, 20px) clamp(16px, 2.2vw, 24px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(
+    to top,
+    rgba(3, 8, 20, 0.96) 0%,
+    rgba(3, 8, 20, 0.75) 55%,
+    transparent 100%
+  );
+}
+
+.captionText {
+  max-width: 72%;
+}
+
+.captionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  color: var(--color-light);
+  line-height: 1.15;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.captionDesc {
+  font-size: clamp(0.78rem, 0.88vw, 0.86rem);
+  color: rgba(245, 245, 247, 0.9);
+  line-height: 1.38;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zoomBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(201, 169, 106, 0.15);
+  border: 1px solid var(--color-accent);
+  color: #dfceaa;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.zoomBtn:hover {
+  background: var(--color-accent);
+  color: #070e22;
+  box-shadow: 0 4px 18px rgba(201, 169, 106, 0.45);
+}
+
+.zoomIcon {
+  font-size: 0.9rem;
+}
+
+/* Stately Gold Corner Accents */
+.cornerAccent {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.cornerTopLeft {
+  top: 12px;
+  left: 12px;
+  border-top: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+}
+
+.cornerBottomRight {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+/* ========================================================
+   RIGHT: CONTINUOUS ORBIT ARC (DESKTOP)
+   ======================================================== */
+.arcCol {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.arcViewport {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  max-height: 510px;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+/* Thumbnails Layer */
+.thumbnailsLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arcThumbnail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(134px, 11vw, 158px);
+  height: clamp(134px, 11vw, 158px);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: box-shadow 0.3s ease;
+}
+
+.thumbImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+  background-color: #070e22;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.arcThumbnail:hover .thumbImageWrapper {
+  border-color: var(--color-accent);
+  transform: scale(1.05);
+}
+
+/* ACTIVE THUMBNAIL GLOW */
+.activeThumbnail .thumbImageWrapper {
+  border: 2.5px solid #ffa500;
+  box-shadow: 
+    0 0 28px rgba(255, 165, 0, 0.85),
+    0 0 55px rgba(201, 169, 106, 0.4),
+    0 16px 36px rgba(0, 0, 0, 0.95);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.thumbOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 8px 5px;
+  background: linear-gradient(to top, rgba(3, 8, 20, 0.9) 0%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.thumbNum {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #dfceaa;
+  font-weight: 700;
+}
+
+/* ========================================================
+   MOBILE GALLERY VIEW (< 900px)
+   ======================================================== */
+.mobileGalleryContainer {
+  display: block;
+  padding: 60px 0 40px;
+}
+
+@media (min-width: 768px) {
+  .mobileGalleryContainer {
+    display: none;
+  }
+}
+
+.mobileInner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobileHeader {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.mobileHeading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-light);
+  margin: 0 0 6px;
+}
+
+.mobileMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.mobileSwipeHint {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.mobilePhotoCounter {
+  background: rgba(13, 27, 62, 0.9);
+  border: 1px solid rgba(201, 169, 106, 0.4);
+  color: #dfceaa;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* Mobile Slider Container */
+.mobileSliderWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.mobileSliderTrack {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: 8px;
+}
+
+.mobileSliderTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.mobileSlideCard {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(201, 169, 106, 0.35);
+  background-color: #070e22;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+  scroll-snap-align: center;
+}
+
+.slideCounterPill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(13, 27, 62, 0.88);
+  border: 1px solid rgba(201, 169, 106, 0.4);
+  color: #dfceaa;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  z-index: 4;
+}
+
+.mobileArrowBtn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(7, 14, 34, 0.85);
+  border: 1.5px solid rgba(201, 169, 106, 0.45);
+  color: var(--color-light);
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mobileArrowPrev {
+  left: 8px;
+}
+
+.mobileArrowNext {
+  right: 8px;
+}
+
+.mobileArrowBtn:active {
+  background: var(--color-accent);
+  color: #070e22;
+  transform: translateY(-50%) scale(0.92);
+}
+
+.mobileThumbnailsRow {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 4px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileThumbnailsRow::-webkit-scrollbar {
+  height: 4px;
+}
+
+.mobileThumbnailsRow::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 106, 0.4);
+  border-radius: 2px;
+}
+
+.mobileThumbCard {
+  position: relative;
+  flex: 0 0 100px;
+  height: 75px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.activeMobileThumb {
+  border: 2px solid var(--color-accent);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(201, 169, 106, 0.5);
+}
+
+.mobileThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mobileThumbNum {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #dfceaa;
+  background: rgba(3, 8, 20, 0.85);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ========================================================
+   LIGHTBOX MODAL
+   ======================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 8, 20, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxContent {
+  position: relative;
+  width: 92%;
+  max-width: 1100px;
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxImageWrapper {
+  position: relative;
+  max-width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightboxImg {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(201, 169, 106, 0.3);
+}
+
+.lightboxCaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.captionIndex {
+  color: var(--color-text-dim);
+}
+
+.closeBtn {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-light);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.closeBtn:hover {
+  background: var(--color-accent);
+  color: #070e22;
+  border-color: var(--color-accent);
+}
+
+.lightboxNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(7, 14, 34, 0.85);
+  border: 1px solid rgba(201, 169, 106, 0.35);
+  color: var(--color-light);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.lightboxPrev {
+  left: -20px;
+}
+
+.lightboxNext {
+  right: -20px;
+}
+
+.lightboxNavBtn:hover {
+  background: var(--color-accent);
+  color: #070e22;
+  box-shadow: 0 4px 18px rgba(201, 169, 106, 0.4);
+}

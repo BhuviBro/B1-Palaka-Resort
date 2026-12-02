@@ -1,0 +1,525 @@
+/* WaterActivitiesTeaser.module.css */
+
+.teaserSection {
+  position: relative;
+  width: 100%;
+  padding: clamp(70px, 9vh, 110px) 0;
+  background-color: var(--color-primary);
+  overflow: hidden;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -30%);
+  width: 800px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 160, 230, 0.08) 0%, rgba(201, 169, 106, 0.06) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
+}
+
+/* Header */
+.sectionHeader {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto clamp(36px, 5vh, 56px);
+}
+
+.eyebrowWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.goldLine {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent));
+}
+
+.goldLine.reverse {
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  color: var(--color-light);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.headline span {
+  background: linear-gradient(135deg, #ffffff 30%, #dfceaa 70%, #c9a96a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* Safety Pills Row */
+.safetyPillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: clamp(32px, 5vh, 48px);
+}
+
+.safetyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 28, 62, 0.6);
+  border: 1px solid rgba(201, 169, 106, 0.25);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.84rem;
+  color: var(--color-accent-light);
+  backdrop-filter: blur(8px);
+}
+
+.safetyPillIcon {
+  color: var(--color-accent);
+}
+
+/* Controls Bar (Swipe Hint + Active Dots) */
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.swipeHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.hintIcon {
+  font-size: 0.95rem;
+  color: var(--color-accent-light);
+  transition: transform 0.25s ease;
+}
+
+.dotsGroup {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dotBtn {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(201, 169, 106, 0.25);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dotBtn:hover {
+  background: rgba(201, 169, 106, 0.6);
+  transform: scale(1.2);
+}
+
+.activeDot {
+  width: 24px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #dfceaa, #c9a96a);
+  box-shadow: 0 0 10px rgba(201, 169, 106, 0.4);
+}
+
+/* Carousel Wrapper & Left/Right Side Arrows */
+.carouselWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: clamp(32px, 5vh, 48px);
+}
+
+.sideArrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 106, 0.55);
+  background: rgba(8, 16, 38, 0.86);
+  color: var(--color-accent-light);
+  font-size: 1.55rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(201, 169, 106, 0.18);
+}
+
+.leftArrow {
+  left: -10px;
+}
+
+.rightArrow {
+  right: -10px;
+}
+
+@media (min-width: 1320px) {
+  .leftArrow {
+    left: -24px;
+  }
+  .rightArrow {
+    right: -24px;
+  }
+}
+
+.sideArrowBtn:hover:not(.arrowDisabled) {
+  background: linear-gradient(135deg, #dfceaa 0%, #c9a96a 100%);
+  color: #070e22;
+  border-color: var(--color-accent-light);
+  box-shadow: 0 6px 22px rgba(201, 169, 106, 0.5);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.arrowDisabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+/* 3-Card Circular Loop Stage (Zero Scrollbars, Zero Peeking Slivers, Smooth Transform) */
+.cardsViewport {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 28px 16px 36px;
+}
+
+.cardsStage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.card {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: calc((100% - 48px) / 3);
+  background: rgba(14, 26, 56, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 169, 106, 0.2);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: translateX(calc(var(--slot-offset, 0) * (100% + 24px))) scale(0.93);
+  will-change: transform, opacity;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    border-color 0.55s ease,
+    box-shadow 0.55s ease;
+}
+
+.sideCard {
+  opacity: 0.72;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.sideCard:hover {
+  opacity: 0.94;
+  border-color: rgba(201, 169, 106, 0.45);
+  transform: translateX(calc(var(--slot-offset, 0) * (100% + 24px))) scale(0.95);
+}
+
+.hiddenCard {
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateX(calc(var(--slot-offset, 0) * (100% + 24px))) scale(0.86);
+}
+
+.activeCard {
+  transform: translateX(0) scale(1.06);
+  opacity: 1;
+  z-index: 4;
+  cursor: default;
+  border-color: rgba(201, 169, 106, 0.78);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58),
+    0 0 34px rgba(201, 169, 106, 0.35),
+    inset 0 0 18px rgba(201, 169, 106, 0.08);
+}
+
+.cardMediaWrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.08);
+}
+
+.cardMediaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 28, 0.1) 0%, rgba(6, 12, 28, 0.85) 100%);
+}
+
+.cardBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(6, 12, 28, 0.88);
+  border: 1px solid rgba(201, 169, 106, 0.35);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+  backdrop-filter: blur(6px);
+}
+
+.cardNumber {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(6, 12, 28, 0.88);
+  border: 1px solid rgba(201, 169, 106, 0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  backdrop-filter: blur(6px);
+}
+
+.cardBody {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-light);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.cardTagline {
+  font-size: 0.82rem;
+  color: #00d2ff;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.cardDesc {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.cardFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.featureItem {
+  font-size: 0.8rem;
+  color: #c4d4ed;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.featureBullet {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Explore More CTA Strip */
+.ctaBox {
+  background: linear-gradient(135deg, rgba(16, 32, 70, 0.85) 0%, rgba(10, 20, 48, 0.95) 100%);
+  border: 1px solid rgba(201, 169, 106, 0.35);
+  border-radius: 18px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.ctaText {
+  max-width: 680px;
+}
+
+.ctaTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.ctaSubtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.exploreBtn {
+  background: linear-gradient(135deg, #dfceaa 0%, #c9a96a 50%, #a07d40 100%);
+  color: #070e20;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(201, 169, 106, 0.35);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.exploreBtn:hover {
+  box-shadow: 0 8px 28px rgba(201, 169, 106, 0.55);
+  transform: translateY(-2px);
+}
+
+.exploreBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.exploreBtn:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 959px) {
+  .cardsViewport {
+    padding: 20px 42px 28px;
+  }
+
+  .card {
+    width: min(100%, 360px);
+    transform: translateX(calc(var(--slot-offset, 0) * 108%)) scale(0.9);
+  }
+
+  .sideCard {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .activeCard {
+    transform: translateX(0) scale(1.02);
+  }
+}
+
+@media (max-width: 768px) {
+  .controlsBar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sideArrowBtn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+  }
+
+  .leftArrow {
+    left: 2px;
+  }
+
+  .rightArrow {
+    right: 2px;
+  }
+
+  .cardsViewport {
+    padding: 18px 36px 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .teaserSection {
+    padding: 50px 0;
+  }
+
+  .ctaBox {
+    padding: 28px 20px;
+  }
+}

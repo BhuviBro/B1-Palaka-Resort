@@ -1,0 +1,201 @@
+/* Enquiry.module.css */
+
+.enquirySection {
+  position: relative;
+  width: 100%;
+  padding: var(--section-pad-y) 0;
+  background-color: var(--color-primary);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Centered Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 44px;
+  max-width: 760px;
+}
+
+.eyebrowWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.goldLine {
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  color: var(--color-light);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Booking Card */
+.card {
+  width: 100%;
+  max-width: 880px;
+  background: linear-gradient(
+    135deg,
+    rgba(19, 36, 78, 0.75) 0%,
+    rgba(13, 27, 62, 0.95) 100%
+  );
+  border: 1.5px solid var(--color-border-gold);
+  border-radius: 8px;
+  padding: clamp(32px, 4.5vw, 48px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Form */
+.formCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 680px) {
+  .formCol {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.input,
+.select {
+  background: rgba(7, 14, 34, 0.7);
+  border: 1px solid rgba(201, 169, 106, 0.3);
+  color: var(--color-light);
+  padding: 13px 16px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(201, 169, 106, 0.35);
+  background: rgba(7, 14, 34, 0.9);
+}
+
+.select option {
+  background: #0d1b3e;
+  color: #ffffff;
+}
+
+.submitBtn {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #dfceaa 0%, #c9a96a 50%, #b38b46 100%);
+  color: #070e22;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 15px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(201, 169, 106, 0.35);
+  transition: all 0.3s var(--transition-smooth);
+  margin-top: 8px;
+}
+
+.submitBtn:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #dfceaa 50%, #c9a96a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(201, 169, 106, 0.5);
+}
+
+.btnIcon {
+  font-size: 1.1rem;
+}
+
+.directContactRow {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 169, 106, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.directItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.directLabel {
+  color: var(--color-text-muted);
+}
+
+.directPhoneLink {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.directPhoneLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.directDivider {
+  color: rgba(201, 169, 106, 0.4);
+}
+
