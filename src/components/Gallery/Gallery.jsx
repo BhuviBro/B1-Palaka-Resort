@@ -399,16 +399,16 @@ export default function Gallery() {
               <div className={styles.thumbnailsLayer}>
                 {visibleSlots.map((slot) => {
                   const diff = slot - frac;
-                  // Expanded C-curve parameters for larger, well-spaced orbit thumbnails
-                  const angle = diff * 0.4;
-                  const R = 270;
-                  const Rvert = 175;
-                  const x = 350 - R * (1 - Math.cos(angle));
-                  const y = 245 + Rvert * Math.sin(angle);
+                  // Balanced C-curve parameters calibrated to 440px viewport
+                  const angle = diff * 0.37;
+                  const R = 230;
+                  const Rvert = 148;
+                  const x = 305 - R * (1 - Math.cos(angle));
+                  const y = 212 + Rvert * Math.sin(angle);
 
                   // Closer to diff = 0 is active focal image
                   const isFocal = Math.abs(diff) < 0.55;
-                  const scale = isFocal ? 1.18 : Math.max(0.76, 0.98 - Math.abs(diff) * 0.08);
+                  const scale = isFocal ? 1.13 : Math.max(0.74, 0.96 - Math.abs(diff) * 0.09);
                   const opacity = Math.max(0.32, 1 - Math.abs(diff) * 0.22);
 
                   // Infinite wrap index ensuring photos are ALWAYS present
