@@ -5,7 +5,7 @@ import { scrollToSection } from '../../utils/scrollToSection';
 import GoldIcon from '../common/GoldIcon';
 import styles from './Navbar.module.css';
 
-export default function Navbar({ onReplayIntro, currentRoute = 'home', onNavigateToHome, onNavigateToWaterActivities }) {
+export default function Navbar({ onReplayIntro, currentRoute = 'home', onNavigateToHome }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

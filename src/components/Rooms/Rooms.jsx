@@ -10,7 +10,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Rooms() {
   const sectionRef = useRef(null);
-  const trackRef = useRef(null);
 
   // Active photo index inside each room card gallery
   const [photoIndex, setPhotoIndex] = useState({

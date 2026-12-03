@@ -2,7 +2,6 @@ import { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { resortData } from '../../data/resort';
 import { getPhotoByPrefix } from '../../utils/photos';
 import GoldIcon from '../common/GoldIcon';
 import styles from './Dining.module.css';

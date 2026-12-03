@@ -4,9 +4,9 @@
  * Matches allowed prefixes: hero, pool, watersports, cottage, dining, lawn, resort
  */
 
-const rawModules = import.meta.glob('../assets/photos/*.png', { eager: true });
+const rawModules = import.meta.glob('../assets/photos/**/*.png', { eager: true });
 
-const ALLOWED_PREFIXES = ['hero', 'pool', 'watersports', 'cottage', 'dining', 'lawn', 'resort'];
+const ALLOWED_PREFIXES = ['hero', 'pool', 'watersports', 'cottage', 'dining', 'lawn', 'resort', 'bonfire'];
 
 // Map of categorized photo objects: { id, name, prefix, url, isLandscape }
 export const photos = [];
@@ -18,6 +18,7 @@ export const photosByPrefix = {
   dining: [],
   lawn: [],
   resort: [],
+  bonfire: [],
 };
 
 // Process imported photo modules
@@ -94,7 +95,7 @@ export function getPhotoByPrefix(prefix, index = 0) {
  * Order: pool, watersports, cottage, dining, lawn, resort
  */
 export function getGalleryPhotos() {
-  const galleryOrder = ['pool', 'watersports', 'cottage', 'dining', 'lawn', 'resort'];
+  const galleryOrder = ['pool', 'watersports', 'cottage', 'dining', 'lawn', 'resort', 'bonfire'];
   const galleryList = [];
 
   galleryOrder.forEach((prefix) => {

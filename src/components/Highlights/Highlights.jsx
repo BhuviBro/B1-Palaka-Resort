@@ -15,7 +15,7 @@ export default function Highlights() {
   const [activeIdx, setActiveIdx] = useState(0);
 
   // Map each highlight to primary & secondary photo URLs and WhatsApp link
-  const items = resortData.highlights.map((h, i) => ({
+  const items = resortData.highlights.map((h) => ({
     ...h,
     photoUrl: getPhotoByPrefix(h.photoPrefix, 0),
     secondaryPhotoUrl: getPhotoByPrefix(h.photoPrefix, 1),
@@ -195,18 +195,6 @@ export default function Highlights() {
     },
     { scope: sectionRef }
   );
-
-  const handleTabClick = (idx) => {
-    setActiveIdx(idx);
-    // On desktop, scroll smoothly to the corresponding step in the pinned section
-    if (window.innerWidth >= 900 && pinWrapperRef.current) {
-      const st = ScrollTrigger.getById?.('highlights-pin') || ScrollTrigger.getAll().find(t => t.trigger === pinWrapperRef.current);
-      if (st) {
-        const targetScroll = st.start + (st.end - st.start) * (idx / (items.length - 1));
-        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-      }
-    }
-  };
 
   return (
     <section ref={sectionRef} id="highlights" className={styles.highlightsSection} aria-label="Resort Highlights">

@@ -61,11 +61,11 @@ export default function Gallery() {
       url: getPhotoByPrefix('resort', 0),
     },
     {
-      id: 'lawn-1',
+      id: 'bonfire-1',
       title: 'Starry Campfire Nights',
       category: 'Campfire',
       description: 'Warm crackling woodfires and acoustic ambiance under the open Karnataka night sky.',
-      url: getPhotoByPrefix('lawn', 0),
+      url: getPhotoByPrefix('bonfire', 0),
     },
     {
       id: 'watersports-2',

@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { resortData } from '../../data/resort';
-import ResortPolicies from './ResortPolicies';
 import styles from './Packages.module.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);

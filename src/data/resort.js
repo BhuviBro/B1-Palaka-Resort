@@ -202,7 +202,7 @@ export const resortData = {
         "Subject to Favorable Weather Conditions",
       ],
       includedText: "Nightly Bonfire with Music Experience Included",
-      photoPrefix: "lawn",
+      photoPrefix: "bonfire",
     },
   ],
 

@@ -2,11 +2,11 @@ import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import wsCruise from '../../assets/photos/watersports-3.png';
-import wsSpeedboat from '../../assets/photos/watersports-1.png';
-import wsKayak from '../../assets/photos/watersports-2.png';
-import wsBumper from '../../assets/photos/watersports-4.png';
-import wsBanana from '../../assets/photos/watersports-6.png';
+import wsCruise from '../../assets/photos/watersports/watersports-3.png';
+import wsSpeedboat from '../../assets/photos/watersports/watersports-1.png';
+import wsKayak from '../../assets/photos/watersports/watersports-2.png';
+import wsBumper from '../../assets/photos/watersports/watersports-4.png';
+import wsBanana from '../../assets/photos/watersports/watersports-6.png';
 import GoldIcon from '../common/GoldIcon';
 import styles from './WaterActivitiesTeaser.module.css';
 
