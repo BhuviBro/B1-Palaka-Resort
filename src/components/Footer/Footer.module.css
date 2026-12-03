@@ -301,7 +301,9 @@
 }
 
 .demoByline {
-  color: var(--color-accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(201, 169, 106, 0.72);
   font-weight: 500;
 }
 

@@ -18,7 +18,6 @@ export default function LogoIntro({ onComplete }) {
 
   // States: 'playing' | 'ready-to-split' | 'done'
   const [phase, setPhase] = useState('playing');
-  const [replayKey, setReplayKey] = useState(0);
 
   // Attempt silent autoplay
   useEffect(() => {
@@ -31,7 +30,7 @@ export default function LogoIntro({ onComplete }) {
         });
       }
     }
-  }, [replayKey]);
+  }, []);
 
   // When video reaches end naturally
   const handleVideoEnded = () => {
@@ -47,13 +46,6 @@ export default function LogoIntro({ onComplete }) {
       videoRef.current.pause();
     }
     setPhase('ready-to-split');
-  };
-
-  // Replay from start
-  const handleReplay = (e) => {
-    e?.stopPropagation();
-    setPhase('playing');
-    setReplayKey((k) => k + 1);
   };
 
   // GSAP Split Transition when ready-to-split
@@ -228,41 +220,19 @@ export default function LogoIntro({ onComplete }) {
         </div>
       </div>
 
-      {/* Floating Controls for Testing (Skip & Replay) */}
-      <div className="intro-test-controls">
-        <button
-          type="button"
-          onClick={handleReplay}
-          className="test-ctrl-btn"
-          title="Replay intro video"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-          </svg>
-          Replay
-        </button>
-
-        {phase === 'playing' && (
+      {/* Floating Skip Control */}
+      {phase === 'playing' && (
+        <div className="intro-test-controls">
           <button
             type="button"
             onClick={handleSkip}
             className="test-ctrl-btn skip"
-            title="Skip directly to the split curtain transition"
+            title="Skip intro"
           >
-            Skip to Split Door
+            Skip
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </aside>
   );
 }

@@ -34,7 +34,6 @@ export default function App() {
     return true;
   });
 
-  const [replayKey, setReplayKey] = useState(0);
   const lenisRef = useRef(null);
   const transitionTimersRef = useRef([]);
   const [transitionState, setTransitionState] = useState({
@@ -59,6 +58,28 @@ export default function App() {
       transitionTimersRef.current.forEach((t) => clearTimeout(t));
     };
   }, []);
+
+  // Update document title & meta description per route for SEO
+  useEffect(() => {
+    const descEl = document.querySelector('meta[name="description"]');
+    if (currentRoute === 'water-activities') {
+      document.title = 'Water Sports & Boating | Palaka Resorts near Hassan & Holenarasipura';
+      if (descEl) {
+        descEl.setAttribute(
+          'content',
+          'Enjoy Speed Boat (₹200), Kayaking (₹200), Bumper Ride (₹300), Banana Boat (₹350), and Complimentary Cruise Boat rides at Sri Ramadevara Dam backwaters, Palaka Resorts near Hassan.'
+        );
+      }
+    } else {
+      document.title = 'Palaka Resorts & Water Sports | Waterfront Resort near Hassan & Holenarasipura';
+      if (descEl) {
+        descEl.setAttribute(
+          'content',
+          'Palaka Resorts and Water Sports at Sri Ramadevara Dam, Kattebelaguli, Holenarasipura near Hassan, Karnataka. Overnight stay ₹2,499 + GST with all meals, swimming pool, rain dance, bonfire with music, and water sports.'
+        );
+      }
+    }
+  }, [currentRoute]);
 
   // Listen for browser Back / Forward buttons
   useEffect(() => {
@@ -154,25 +175,17 @@ export default function App() {
     setIntroActive(false);
   };
 
-  const handleReplayIntro = () => {
-    setIntroActive(true);
-    setReplayKey((k) => k + 1);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
   return (
     <div className="palaka-resort-app">
       {/* 1. Logo Intro: 4-layer stacked SVG clip-path animation */}
       {introActive && (
-        <LogoIntro key={replayKey} onComplete={handleIntroComplete} />
+        <LogoIntro onComplete={handleIntroComplete} />
       )}
 
       {/* 2. Sticky Navbar with Blur & Mobile Hamburger */}
       <Navbar
-        onReplayIntro={handleReplayIntro}
         currentRoute={currentRoute}
         onNavigateToHome={navigateToHome}
-        onNavigateToWaterActivities={navigateToWaterActivities}
       />
 
       {currentRoute === 'water-activities' ? (
@@ -215,26 +228,11 @@ export default function App() {
         </main>
       )}
 
-      {/* 13. Footer with Map, Socials, Replay Link */}
+      {/* 13. Footer with Map & Socials */}
       <Footer
-        onReplayIntro={handleReplayIntro}
         currentRoute={currentRoute}
         onNavigateToHome={navigateToHome}
       />
-
-      {/* Floating Replay Intro Pill for Quick Testing */}
-      {!introActive && currentRoute === 'home' && (
-        <button
-          type="button"
-          className="floating-replay-intro-btn"
-          onClick={handleReplayIntro}
-          aria-label="Replay Video Intro"
-          title="Replay Video Intro"
-        >
-          <span className="floating-replay-icon">↺</span>
-          <span className="floating-replay-text">Replay Intro</span>
-        </button>
-      )}
 
       {/* Smooth Route Transition Curtain */}
       {transitionState.phase !== 'idle' && (

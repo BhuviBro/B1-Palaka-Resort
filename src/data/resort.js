@@ -404,8 +404,7 @@ export const resortData = {
   },
 
   footer: {
-    byline: "Website demo by B1",
+    byline: "Created by B1",
     copyright: `© ${new Date().getFullYear()} Palaka Resorts and Water Sports. All rights reserved.`,
-    replayText: "Replay intro",
   },
 };

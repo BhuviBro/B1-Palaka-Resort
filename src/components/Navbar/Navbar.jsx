@@ -5,7 +5,7 @@ import { scrollToSection } from '../../utils/scrollToSection';
 import GoldIcon from '../common/GoldIcon';
 import styles from './Navbar.module.css';
 
-export default function Navbar({ onReplayIntro, currentRoute = 'home', onNavigateToHome }) {
+export default function Navbar({ currentRoute = 'home', onNavigateToHome }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -147,19 +147,6 @@ export default function Navbar({ onReplayIntro, currentRoute = 'home', onNavigat
                 }}
               >
                 <span>← Return to Resort Homepage</span>
-              </button>
-            )}
-
-            {onReplayIntro && (
-              <button
-                type="button"
-                className={styles.mobileReplayBtn}
-                onClick={() => {
-                  closeMenu();
-                  onReplayIntro();
-                }}
-              >
-                <span>↺ Replay Video Intro</span>
               </button>
             )}
 

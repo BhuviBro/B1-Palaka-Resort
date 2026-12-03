@@ -4,7 +4,7 @@ import { scrollToSection } from '../../utils/scrollToSection';
 import GoldIcon from '../common/GoldIcon';
 import styles from './Footer.module.css';
 
-export default function Footer({ onReplayIntro, currentRoute = 'home', onNavigateToHome }) {
+export default function Footer({ currentRoute = 'home', onNavigateToHome }) {
   const handleLinkClick = (e, href) => {
     e.preventDefault();
     if (currentRoute === 'water-activities') {
@@ -151,31 +151,8 @@ export default function Footer({ onReplayIntro, currentRoute = 'home', onNavigat
         <div className={`container ${styles.subFooterContainer}`}>
           <div className={styles.legalInfo}>
             <span>{resortData.footer.copyright}</span>
-            <span className={styles.demoByline}>{resortData.footer.byline}</span>
           </div>
-
-          {/* Replay Intro Link for Testing */}
-          <button
-            type="button"
-            onClick={onReplayIntro}
-            className={styles.replayBtn}
-            title="Replay the custom GSAP 4-layer logo intro animation"
-          >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="1 4 1 10 7 10"></polyline>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-            </svg>
-            <span>{resortData.footer.replayText}</span>
-          </button>
+          <span className={styles.demoByline}>{resortData.footer.byline}</span>
         </div>
       </div>
     </footer>
