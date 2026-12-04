@@ -277,6 +277,7 @@ export default function Highlights() {
                     src={item.photoUrl}
                     alt={item.title}
                     className={styles.slideImg}
+                    style={item.id === 'watersports' ? { objectPosition: 'center bottom' } : undefined}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                   />
                   <div className={styles.imageGradientOverlay} />
@@ -323,6 +324,7 @@ export default function Highlights() {
                     src={item.photoUrl}
                     alt={item.title}
                     className={styles.mobileCardImg}
+                    style={item.id === 'watersports' ? { objectPosition: 'center bottom' } : undefined}
                     loading="lazy"
                   />
                   <span className={styles.mobileCardTag}>

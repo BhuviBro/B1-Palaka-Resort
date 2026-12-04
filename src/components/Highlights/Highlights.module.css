@@ -325,17 +325,19 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    to top,
-    rgba(7, 14, 34, 0.88) 0%,
-    transparent 50%
+    to bottom,
+    rgba(7, 14, 34, 0.42) 0%,
+    transparent 32%,
+    transparent 78%,
+    rgba(7, 14, 34, 0.28) 100%
   );
   pointer-events: none;
 }
 
 .floatingMediaMeta {
   position: absolute;
-  bottom: 24px;
-  left: 24px;
+  top: 22px;
+  left: 22px;
   background: rgba(7, 14, 34, 0.9);
   border: 1px solid var(--color-border-gold);
   backdrop-filter: blur(10px);
