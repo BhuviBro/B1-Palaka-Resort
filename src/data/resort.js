@@ -33,8 +33,8 @@ export const resortData = {
 
   instagram: "palaka.resorts",
   instagramUrl: "https://instagram.com/palaka.resorts",
-  website: "palakadestination.com",
-  websiteUrl: "https://palakadestination.com",
+  website: "palakaresorts.com",
+  websiteUrl: "https://palakaresorts.com",
   googleMapsUrl: "https://maps.app.goo.gl/r6rL3x4EjWqp7sV1A?g_st=com.google.maps.preview.copy",
   googleMapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15582.479532889246!2d76.2248!3d12.7915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba55331f81cf803%3A0xe6aa339bb59b2075!2sSri%20Ramadevara%20Dam%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
 

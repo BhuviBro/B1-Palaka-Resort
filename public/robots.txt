@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://palakadestination.com/sitemap.xml
+Sitemap: https://palakaresorts.com/sitemap.xml
