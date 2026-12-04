@@ -277,7 +277,7 @@ export default function Highlights() {
                     src={item.photoUrl}
                     alt={item.title}
                     className={styles.slideImg}
-                    style={item.id === 'watersports' ? { objectPosition: 'center bottom' } : undefined}
+                    style={item.id === 'watersports' ? { objectPosition: '50% 64%' } : undefined}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                   />
                   <div className={styles.imageGradientOverlay} />
@@ -324,7 +324,7 @@ export default function Highlights() {
                     src={item.photoUrl}
                     alt={item.title}
                     className={styles.mobileCardImg}
-                    style={item.id === 'watersports' ? { objectPosition: 'center bottom' } : undefined}
+                    style={item.id === 'watersports' ? { objectPosition: '50% 64%' } : undefined}
                     loading="lazy"
                   />
                   <span className={styles.mobileCardTag}>
